@@ -1,0 +1,77 @@
+﻿<Window x:Class="Sonny.Keygen.UI.Views.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels1="clr-namespace:Sonny.Keygen.UI.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance viewModels1:LoginViewModel}"
+        Title="Sonny Keygen" Height="280" Width="400">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- User Info Display -->
+        <Border Grid.Row="0"
+                Padding="15"
+                Margin="0,0,0,20"
+                MinHeight="120">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Email:"
+                           Grid.Row="0" Grid.Column="0"
+                           Margin="0,0,10,8" />
+                <TextBlock Grid.Row="0" Grid.Column="1"
+                           Text="{Binding Email}"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="License:"
+                           Grid.Row="1" Grid.Column="0"
+                           Margin="0,0,10,8" />
+                <TextBlock Grid.Row="1" Grid.Column="1"
+                           Text="{Binding LicenseType}"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Start Date:"
+                           Grid.Row="2" Grid.Column="0"
+                           Margin="0,0,10,8" />
+                <TextBlock Grid.Row="2" Grid.Column="1"
+                           Text="{Binding LicenseStartDate}"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Expiry Date:"
+                           Grid.Row="3" Grid.Column="0"
+                           Margin="0,0,10,0" />
+                <TextBlock Grid.Row="3" Grid.Column="1"
+                           Text="{Binding LicenseExpiryDate}" />
+            </Grid>
+        </Border>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+            <Button Content="Login"
+                    Command="{Binding LoginCommand}"
+                    Width="80"
+                    Margin="0,0,10,0" />
+
+            <Button Content="Logout"
+                    Command="{Binding LogoutCommand}"
+                    Width="80" />
+        </StackPanel>
+    </Grid>
+</Window>
