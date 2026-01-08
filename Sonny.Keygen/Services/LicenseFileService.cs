@@ -288,18 +288,18 @@ public class LicenseFileService
             var sig = Convert.FromBase64String(cert.Sig) ;
             var data = Encoding.UTF8.GetBytes($"license/{cert.Enc}") ;
 
-#if NET8_0_OR_GREATER
-            // Use NSec.Cryptography for .NET 8
-            var ed25519 = SignatureAlgorithm.Ed25519 ;
-            var pub = PublicKey.Import(ed25519,
-                Convert.FromHexString(KeygenConfig.KeygenPublicKey),
-                KeyBlobFormat.RawPublicKey) ;
-
-            var result = ed25519.Verify(pub,
-                data,
-                sig) ;
-            return result ;
-#else
+// #if NET8_0_OR_GREATER
+//             // Use NSec.Cryptography for .NET 8
+//             var ed25519 = SignatureAlgorithm.Ed25519 ;
+//             var pub = PublicKey.Import(ed25519,
+//                 Convert.FromHexString(KeygenConfig.KeygenPublicKey),
+//                 KeyBlobFormat.RawPublicKey) ;
+//
+//             var result = ed25519.Verify(pub,
+//                 data,
+//                 sig) ;
+//             return result ;
+// #else
             // Use BouncyCastle for .NET Framework 4.8
             var publicKeyBytes = FromHexString(KeygenConfig.KeygenPublicKey) ;
             var publicKey = new Ed25519PublicKeyParameters(publicKeyBytes,
@@ -311,7 +311,7 @@ public class LicenseFileService
                 0,
                 data.Length) ;
             return verifier.VerifySignature(sig) ;
-#endif
+// #endif
         }
         catch (Exception) {
             return false ;
@@ -336,14 +336,14 @@ public class LicenseFileService
             }
 
             // Split encrypted data: ciphertext.iv.tag
-#if NET8_0_OR_GREATER
-            var parts = cert.Enc.Split('.',
-                3) ;
-#else
+// #if NET8_0_OR_GREATER
+//             var parts = cert.Enc.Split('.',
+//                 3) ;
+// #else
             // Use BouncyCastle for .NET Framework 4.8
             var parts = cert.Enc.Split(['.'],
                 3) ;
-#endif
+// #endif
             if (parts.Length != 3) {
                 return null ;
             }
@@ -354,10 +354,10 @@ public class LicenseFileService
 
             // Hash license key to get decryption secret (SHA256)
             var licenseKeyBytes = Encoding.UTF8.GetBytes(licenseKey) ;
-#if NET8_0_OR_GREATER
-            var sha256 = new Sha256() ;
-            var secret = sha256.Hash(licenseKeyBytes) ;
-#else
+// #if NET8_0_OR_GREATER
+//             var sha256 = new Sha256() ;
+//             var secret = sha256.Hash(licenseKeyBytes) ;
+// #else
             var sha256 = new Sha256Digest() ;
             sha256.BlockUpdate(licenseKeyBytes,
                 0,
@@ -365,7 +365,7 @@ public class LicenseFileService
             var secret = new byte[sha256.GetDigestSize()] ;
             sha256.DoFinal(secret,
                 0) ;
-#endif
+// #endif
 
             // Init AES-GCM
             var parameters = new AeadParameters(new KeyParameter(secret),

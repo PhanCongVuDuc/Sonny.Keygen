@@ -100,7 +100,7 @@ public class AutoLoginService(
                 PolicyName = AppConstants.TextOfflineLicenseValid
             } ;
 
-            return new AutoLoginResult { IsSuccess = true, LicenseInfo = licenseInfo } ;
+            return new AutoLoginResult { IsSuccess = true, LicenseInfo = licenseInfo, IsOfflineLicense = true } ;
         }
 
         return new AutoLoginResult { IsSuccess = false } ;
