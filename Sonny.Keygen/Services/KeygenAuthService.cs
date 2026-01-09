@@ -23,8 +23,6 @@ public class KeygenAuthService
             var request = new RestRequest($"users/{Uri.EscapeDataString(email)}",
                 Method.Get) ;
 
-            request.AddHeader("Content-Type",
-                KeygenConstants.ContentTypeJsonApi) ;
             request.AddHeader("Accept",
                 KeygenConstants.ContentTypeJsonApi) ;
             request.AddHeader("Authorization",
@@ -158,8 +156,6 @@ public class KeygenAuthService
                 Method.Get) ;
             request.AddHeader("Authorization",
                 $"Bearer {KeygenConfig.UserApiToken}") ;
-            request.AddHeader("Content-Type",
-                KeygenConstants.ContentTypeJsonApi) ;
             request.AddHeader("Accept",
                 KeygenConstants.ContentTypeJsonApi) ;
 

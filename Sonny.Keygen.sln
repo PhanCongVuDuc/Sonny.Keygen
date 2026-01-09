@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sonny.Keygen.UI", "Sonny.Ke
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sonny.Keygen.Test", "Sonny.Keygen.Test\Sonny.Keygen.Test.csproj", "{CD805956-C261-41CF-B9B0-C49AA8CDEABD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sonny.Keygen.Test.Net48", "Sonny.Keygen.Test.Net48\Sonny.Keygen.Test.Net48.csproj", "{8FD18A6F-1FAA-42EA-932A-C6AA74721456}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{CD805956-C261-41CF-B9B0-C49AA8CDEABD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CD805956-C261-41CF-B9B0-C49AA8CDEABD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CD805956-C261-41CF-B9B0-C49AA8CDEABD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FD18A6F-1FAA-42EA-932A-C6AA74721456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FD18A6F-1FAA-42EA-932A-C6AA74721456}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FD18A6F-1FAA-42EA-932A-C6AA74721456}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FD18A6F-1FAA-42EA-932A-C6AA74721456}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
